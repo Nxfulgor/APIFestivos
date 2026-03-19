@@ -11,7 +11,7 @@ app.get("/", (req, res) => {
 // TODO: Ruta para insertar los datos automaticamente
 app.use("/seed", require("./routes/seedRoutes"));
 
-// Rutas reales (cuando las crees)
-//app.use("/festivo", require("./routes/festivoRoutes"));
+// TODO: Ruta para verificar si una fecha es festiva
+app.use("/festivo", require("./routes/festivoRoutes"));
 
 module.exports = app;

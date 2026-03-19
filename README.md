@@ -1,32 +1,73 @@
-# API Para saber dias festivos
+# 🚀 API para validar días festivos en Colombia
 
-1. Clonar repositorio
+Esta API permite validar si una fecha es festiva, no festiva o inválida, incluyendo festivos fijos, por ley de puente y basados en Pascua.
+
+---
+
+## 📦 Tecnologías utilizadas
+
+- Node.js
+- Express
+- MongoDB
+- Docker
+
+---
+
+## ⚙️ Instalación
+
+1. Clonar el repositorio
+
+```bash
+git clone https://github.com/Nxfulgor/APIFestivos.git
+cd APIFestivos
+```
+
+2. Instalar dependencias
 
 ```
-https://github.com/Nxfulgor/APIFestivos
+npm install
 ```
 
-2. Tener Docker instalado
-3. Ejecutar
+3. Configurar variables de entorno
+   Crear un archivo .env basado en .env-example
 
 ```
-npm i
+MONGO_URI=mongodb://usuario:password@localhost:27017/festivos?authSource=admin
+PORT=3000
 ```
 
-4. Levantar la base de datos
+4. Levantar base de datos en docker
 
 ```
 docker-compose up -d
 ```
 
-5. Ejecutar aplicacion
+5. Ejecutar la aplicación
 
 ```
-npm run start
+npm run dev
 ```
 
-6. Ejecutar Seed
+o
 
 ```
-localhost:PORT/seed
+npm start
+```
+
+6. Insertar los datos (Seed)
+
+```
+http://localhost:3000/seed
+```
+
+7. Verificar endpoint principal
+
+```
+GET /festivo/:anio/:mes/:dia
+```
+
+Ejemplo:
+
+```
+GET /festivo/2023/6/12
 ```
